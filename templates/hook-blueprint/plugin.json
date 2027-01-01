@@ -1,0 +1,47 @@
+{
+ "plugin_api": "1.0",
+ "name": "hook-blueprint",
+ "version": "0.1.0",
+ "title": "Hook blueprint",
+ "description": "Observer hook at request.finished that records request metadata to the plugin data folder.",
+ "license": "MIT",
+ "homepage": "https://github.com/TandemLLM/TandemPlugins",
+ "tandemapp": ">=0.15",
+ "hooks_api": "1.0",
+ "entry": {
+  "command": [
+   "python3",
+   "main.py"
+  ]
+ },
+ "contributes": {
+  "hooks": [
+   {
+    "name": "finished",
+    "stages": [
+     "request.finished"
+    ],
+    "role": "observer",
+    "payload": "meta",
+    "description": "Write request id, model, tokens, and elapsed time to finished.jsonl."
+   }
+  ]
+ },
+ "capabilities": [
+  "prompts:meta"
+ ],
+ "settings": {
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+   "filename": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 64,
+    "pattern": "^[A-Za-z0-9._-]+$",
+    "default": "finished.jsonl",
+    "description": "Log file name inside TANDEM_PLUGIN_DATA."
+   }
+  }
+ }
+}

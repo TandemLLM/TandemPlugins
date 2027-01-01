@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate plugins and blueprints
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out TandemPlugins
+        uses: actions/checkout@v4.2.2
+
+      - name: Check out TandemApp validator
+        uses: actions/checkout@v4.2.2
+        with:
+          repository: TandemLLM/TandemApp
+          path: _tandemapp
+          sparse-checkout: |
+            VERSION
+            contracts/plugin-v1
+            contracts/hooks-v1
+            proxy
+            sdk/python
+            tools/plugin_check.py
+            tools/plugin_sign.py
+
+      - name: Set up Python
+        uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Install validator dependencies
+        run: python -m pip install "cryptography>=42" jsonschema
+
+      - name: Validate every plugin and blueprint against plugin-v1
+        run: python3 tools/check_all.py --tandemapp-dir _tandemapp
+
+      - name: Verify catalog.json is up to date
+        run: python3 tools/build_catalog.py --check
+
+      - name: Run stdio and packaging tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify wheel staging with TandemApp pluginsource
+        run: |
+          python3 - <<'PY'
+          import os, sys, tempfile
+          sys.path.insert(0, os.path.abspath("_tandemapp"))
+          from proxy import pluginmanifest as PM, pluginsource as PS
+          from tools.build_wheel import build_wheel
+          from tools.check_all import discover_plugin_dirs
+
+          with tempfile.TemporaryDirectory() as tmp:
+              for _, folder in discover_plugin_dirs(os.getcwd()):
+                  whl = build_wheel(folder, tmp)
+                  stage_dir = os.path.join(tmp, "stage-" + os.path.basename(folder))
+                  staged = PS.stage({"type": "wheel", "path": whl}, stage_dir)
+                  root = os.path.join(staged.dir, staged.manifest_dir) if staged.manifest_dir else staged.dir
+                  rep = PM.inspect(root)
+                  if not rep["ok"]:
+                      raise SystemExit(f"wheel inspect failed for {folder}: {rep['errors']}")
+                  print(f"WHEEL OK {os.path.basename(folder)} ({os.path.basename(whl)})")
+          PY

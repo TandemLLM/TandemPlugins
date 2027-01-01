@@ -1,0 +1,63 @@
+{
+ "plugin_api": "1.0",
+ "name": "panel-blueprint",
+ "version": "0.1.0",
+ "title": "Panel blueprint",
+ "description": "Sandboxed dashboard panel communicating with TandemApp over the postMessage bridge.",
+ "license": "MIT",
+ "homepage": "https://github.com/TandemLLM/TandemPlugins",
+ "tandemapp": ">=0.15",
+ "hooks_api": "1.0",
+ "entry": {
+  "command": [
+   "python3",
+   "main.py"
+  ]
+ },
+ "contributes": {
+  "tools": [
+   {
+    "name": "ping_status",
+    "description": "Return a read-only snapshot of plugin state for the panel.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "maxLength": 64
+      }
+     },
+     "additionalProperties": false
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false
+    }
+   }
+  ],
+  "panels": [
+   {
+    "name": "overview",
+    "title": "Blueprint panel",
+    "path": "panel/index.html"
+   }
+  ]
+ },
+ "capabilities": [
+  "settings:read"
+ ],
+ "settings": {
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+   "headline": {
+    "type": "string",
+    "maxLength": 80,
+    "default": "Plugin panel ready",
+    "description": "Headline text shown at the top of the panel."
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+  "catalog_version": "1.0",
+  "repo": "https://github.com/TandemLLM/TandemPlugins",
+  "plugin_api": "1.0",
+  "sdk_version": "0.1.0",
+  "plugins": [],
+  "templates": [
+    {
+      "name": "hook-blueprint",
+      "version": "0.1.0",
+      "title": "Hook blueprint",
+      "description": "Observer hook at request.finished that records request metadata to the plugin data folder.",
+      "license": "MIT",
+      "tandemapp": ">=0.15",
+      "subdir": "templates/hook-blueprint",
+      "trust": "sandboxed",
+      "capabilities": [
+        "prompts:meta"
+      ],
+      "contributes": {
+        "hooks": [
+          "finished"
+        ]
+      },
+      "signed": false,
+      "tree_sha256": "ba2577bdd53ac3ff0af547da43ed18c89d21dd0ae028c493a820a0211213b616"
+    },
+    {
+      "name": "panel-blueprint",
+      "version": "0.1.0",
+      "title": "Panel blueprint",
+      "description": "Sandboxed dashboard panel communicating with TandemApp over the postMessage bridge.",
+      "license": "MIT",
+      "tandemapp": ">=0.15",
+      "subdir": "templates/panel-blueprint",
+      "trust": "sandboxed",
+      "capabilities": [
+        "settings:read"
+      ],
+      "contributes": {
+        "panels": [
+          "overview"
+        ],
+        "tools": [
+          "ping_status"
+        ]
+      },
+      "signed": false,
+      "tree_sha256": "bf48a716d906b912ac809b20dfd4a7e249b54d85ea4c8ced78d95eeaea3c8afd"
+    },
+    {
+      "name": "provider-blueprint",
+      "version": "0.1.0",
+      "title": "Decision provider blueprint",
+      "description": "Keyword-based conductor classify provider reading live settings from TandemApp.",
+      "license": "MIT",
+      "tandemapp": ">=0.15",
+      "subdir": "templates/provider-blueprint",
+      "trust": "sandboxed",
+      "capabilities": [
+        "prompts:redacted",
+        "settings:read"
+      ],
+      "contributes": {
+        "decision_providers": [
+          "rules"
+        ]
+      },
+      "signed": false,
+      "tree_sha256": "6393b0811faaffe8dbfffdf49840489aeeaef6c9523b806418054f4e8a33887c"
+    },
+    {
+      "name": "tool-blueprint",
+      "version": "0.1.0",
+      "title": "Tool blueprint",
+      "description": "Minimal MCP tool plugin with strict schema validation and a typed settings form.",
+      "license": "MIT",
+      "tandemapp": ">=0.15",
+      "subdir": "templates/tool-blueprint",
+      "trust": "sandboxed",
+      "capabilities": [],
+      "contributes": {
+        "tools": [
+          "echo"
+        ]
+      },
+      "signed": false,
+      "tree_sha256": "aff63d7748247125ded6b4c3b18ce54c4ed731669f336bf964873d482be2cd9e"
+    }
+  ]
+}
