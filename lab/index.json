@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "live-weights",
+      "name": "Live Weights",
+      "version": "0.1.0",
+      "kind": "mixed",
+      "reload": "hot",
+      "summary": "Edit the EXL3 weights of the running model in place, with backups, diff, compare and sweep, and a self-rewrite addon",
+      "authors": ["AgentSparko"],
+      "license": "MIT",
+      "homepage": "https://github.com/TandemLLM/TandemPlugins",
+      "paper": {
+        "title": "Language Models Can Rewrite Their Own Weights",
+        "url": "https://arxiv.org/abs/2611.21885",
+        "authors": "Fan et al.",
+        "license": "see the paper"
+      },
+      "reviewed": false,
+      "url": "https://github.com/TandemLLM/TandemPlugins",
+      "subdir": "lab/plugins/live-weights"
+    }
+  ]
+}

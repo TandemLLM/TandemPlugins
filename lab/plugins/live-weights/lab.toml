@@ -1,0 +1,30 @@
+[plugin]
+id = "live-weights"
+name = "Live Weights"
+version = "0.1.0"
+summary = "Edit the EXL3 weights of the running model in place, with backups, diff, compare and sweep, and a self-rewrite addon"
+kind = "mixed"
+authors = ["AgentSparko"]
+license = "MIT"
+homepage = "https://github.com/TandemLLM/TandemPlugins"
+paper = { title = "Language Models Can Rewrite Their Own Weights", url = "https://arxiv.org/abs/2611.21885", authors = "Fan et al.", license = "see the paper" }
+
+[engine]
+ext_api = "3.4"
+deep = true
+engine_version = ">=0.26"
+models = ["*"]
+
+[reload]
+class = "hot"
+reason = "the Lab host serves the routes and loads the modules at enable time; nothing is patched and nothing is reloaded"
+
+[ui]
+element = "lab-live-weights"
+
+[skills]
+names = ["live-weights-surgery"]
+
+[tests]
+unit = "python3 -m pytest -q \"$TANDEM_LAB_PLUGIN_DIR/tests\""
+verify = "python3 \"$TANDEM_LAB_PLUGIN_DIR/tests/verify.py\""
